@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+.expo/
+dist/
+*.log
+.env
+server/.env
+server/data/
+server/.venv/
+*.xcuserdata
+.idea/
+.vscode/

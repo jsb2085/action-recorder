@@ -1,0 +1,70 @@
+{
+  "expo": {
+    "name": "Action Recorder",
+    "slug": "action-recorder",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "actionrecorder",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.jacobbartholomew.actionrecorder",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Action Recorder needs the microphone to capture voice notes.",
+        "NSLocalNetworkUsageDescription": "Action Recorder talks to the backend on your computer over the local network.",
+        "NSSupportsLiveActivities": true,
+        "UIBackgroundModes": ["audio", "processing"],
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true,
+          "NSAllowsArbitraryLoads": true
+        }
+      },
+      "entitlements": {
+        "com.apple.security.application-groups": [
+          "group.com.jacobbartholomew.actionrecorder"
+        ]
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.jacobbartholomew.actionrecorder"
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-dev-client",
+      "expo-audio",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff",
+          "dark": {
+            "backgroundColor": "#18181b"
+          }
+        }
+      ],
+      "expo-status-bar",
+      ["expo-build-properties", { "ios": { "deploymentTarget": "18.0", "enableSceneSupport": true } }],
+      "./modules/action-recorder/plugin/withActionRecorder.js"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

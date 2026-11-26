@@ -1,0 +1,15 @@
+def main() -> None:
+    import uvicorn
+
+    from .config import get_settings
+
+    settings = get_settings()
+    uvicorn.run(
+        "action_recorder_server.app:app",
+        host=settings.host,
+        port=settings.port,
+        reload=False,
+    )
+
+
+__all__ = ["main"]

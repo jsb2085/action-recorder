@@ -1,0 +1,26 @@
+[project]
+name = "action-recorder-server"
+version = "0.1.0"
+description = "Action Recorder FastAPI backend with OpenAI transcription and a LangChain deep agent"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "deepagents>=0.7.41",
+    "fastapi>=0.165.0",
+    "httpx>=0.28.1",
+    "langchain-openai>=1.8.5",
+    "openai>=3.57.0",
+    "pydantic-settings>=2.16.3",
+    "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
+    "sqlite-vec>=0.1.9",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.scripts]
+action-recorder-server = "action_recorder_server:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
